@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarah & Michael's Wedding AR Invitation</title>
+  
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <!-- AR.js -->
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+<body style="margin: 0; overflow: hidden">
+
+  <a-scene embedded arjs="trackingMethod: best;" vr-mode-ui="enabled: false;" renderer="logarithmicDepthBuffer: true;">
+    
+    <!-- Load your models -->
+    <a-assets>
+      <a-asset-item id="weddingRing" src="./assets/wedding-ring.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- AR Marker - scan this to see the magic -->
+    <a-marker type="pattern" url="./assets/pattern-wedding.patt">
+      
+      <!-- The 3D Ring Model -->
+      <a-entity 
+        gltf-model="#weddingRing"
+        scale="0.4 0.4 0.4"
+        position="0 0 0">
+      </a-entity>
+      
+      <!-- Bride & Groom Names -->
+      <a-text 
+        value="Sarah & Michael"
+        color="#D4AF37"
+        position="0 0.8 0"
+        scale="0.6 0.6 0.6"
+        align="center"
+        font="https://cdn.aframe.io/fonts/Roboto-msdf.json">
+      </a-text>
+      
+      <!-- Wedding Date -->
+      <a-text 
+        value="June 15, 2026"
+        color="#ffffff"
+        position="0 -0.6 0"
+        scale="0.4 0.4 0.4"
+        align="center">
+      </a-text>
+      
+      <!-- Venue / Message -->
+      <a-text 
+        value="Together with our families"
+        color="#cccccc"
+        position="0 -1.0 0"
+        scale="0.25 0.25 0.25"
+        align="center">
+      </a-text>
+      
+    </a-marker>
+    
+    <!-- Camera -->
+    <a-entity camera></a-entity>
+    
+  </a-scene>
+</body>
+</html>
